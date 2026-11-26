@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samay Jain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Samay Jain — Full-stack software engineer and freelance developer. React, React Native, Node.js, Ruby on Rails, Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky identity sidebar (contact, skills, education) beside a long work column; stacks to one column on phones. */
+:root {
+  --bg: #f6f7fa;
+  --surface: #ffffff;
+  --ink: #141a2b;
+  --muted: #586079;
+  --line: #dfe3ec;
+  --accent: #2457d6;
+  --accent-soft: #e7eefc;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e121c; --surface: #151b29; --ink: #e8ecf5; --muted: #98a1b8;
+    --line: #262e42; --accent: #7fa4ff; --accent-soft: #1c2948; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e121c; --surface: #151b29; --ink: #e8ecf5; --muted: #98a1b8;
+  --line: #262e42; --accent: #7fa4ff; --accent-soft: #1c2948; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 48px 64px;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start;
+}
+
+/* Sidebar */
+aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); display: grid; gap: 32px; min-width: 0; }
+.name { font-family: var(--f-display); font-weight: 700; font-size: 2.6rem; line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.role { margin: 10px 0 0; color: var(--muted); font-size: 1rem; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px;
+  font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink);
+  background: var(--accent-soft); padding: 5px 10px; border-radius: 999px;
+}
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1fa463; }
+
+.label {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  margin: 0 0 12px;
+}
+.contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.contact li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.contact .val { font-family: var(--f-mono); font-size: 0.85rem; overflow-wrap: anywhere; user-select: all; }
+.copy {
+  flex: none; font: 500 0.72rem var(--f-mono); color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; cursor: pointer;
+}
+.copy:hover { color: var(--accent); border-color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.links a {
+  font-size: 0.85rem; font-weight: 500; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 8px;
+}
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+
+.skills { display: grid; gap: 14px; }
+.skills h4 { margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-mono); font-size: 0.74rem; padding: 2px 8px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); }
+
+.edu { display: grid; gap: 10px; }
+.edu div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.88rem; }
+.edu .g { font-family: var(--f-mono); color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Main column */
+main { display: grid; gap: 56px; min-width: 0; }
+.section-title {
+  font-family: var(--f-display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.01em;
+  margin: 0 0 24px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.summary { font-size: 1.08rem; max-width: 62ch; margin: 0; color: var(--ink); }
+
+.timeline { display: grid; gap: 36px; }
+.entry { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 24px; }
+.when { font-family: var(--f-mono); font-size: 0.78rem; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+.entry h3, .project h3 { font-family: var(--f-display); font-weight: 500; font-size: 1.2rem; margin: 0; line-height: 1.3; }
+.org { color: var(--muted); font-size: 0.92rem; margin: 2px 0 10px; }
+ul.points { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; max-width: 68ch; }
+ul.points li::marker { color: var(--accent); }
+.num { font-weight: 600; color: var(--ink); background: linear-gradient(transparent 62%, var(--accent-soft) 62%); }
+
+.projects { display: grid; gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; min-width: 0; }
+.project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 8px; }
+.tag { font-family: var(--f-mono); font-size: 0.74rem; color: var(--accent); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 6px 0 14px; }
+.stat { display: grid; }
+.stat b { font-family: var(--f-display); font-size: 1.35rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+
+footer { color: var(--muted); font-size: 0.8rem; font-family: var(--f-mono); }
+
+@media (max-width: 880px) {
+  body { padding-block: 28px 48px; }
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  aside { position: static; }
+  .name { font-size: 2.2rem; }
+}
+@media (max-width: 560px) {
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .when { padding-top: 0; }
+  .project { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside>
+    <header>
+      <h1 class="name">Samay Jain</h1>
+      <p class="role">Full-stack software engineer building web, mobile and AI-powered products.</p>
+      <span class="status">Open to freelance work</span>
+    </header>
+
+    <section>
+      <p class="label">Contact</p>
+      <ul class="contact">
+        <li><span class="val" id="email">samayjain564@gmail.com</span><button class="copy" data-copy="email" type="button">Copy</button></li>
+        <li><span class="val" id="phone">+91 930 202 2356</span><button class="copy" data-copy="phone" type="button">Copy</button></li>
+      </ul>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/samay-jain-511374243/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/ErSamay" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://ersamay-portfolio.ersamay.workers.dev/" target="_blank" rel="noopener">Portfolio</a>
+        <a href="Samay_Jain_Resume.pdf" download>Download PDF</a>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Skills</p>
+      <div class="skills">
+        <div><h4>Languages</h4><div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">Ruby</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+        <div><h4>Frameworks &amp; libraries</h4><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">React Native / Expo</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Ruby on Rails</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Tailwind CSS</span><span class="chip">DaisyUI</span><span class="chip">NativeWind</span></div></div>
+        <div><h4>APIs &amp; databases</h4><div class="chips"><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">Firebase</span></div></div>
+        <div><h4>Tools</h4><div class="chips"><span class="chip">Astro</span><span class="chip">Hugo</span><span class="chip">MQTT</span><span class="chip">WebRTC</span><span class="chip">Plasmo</span><span class="chip">Service Workers</span><span class="chip">Git</span><span class="chip">Cloudflare</span><span class="chip">AWS / GCP</span></div></div>
+        <div><h4>Foundations</h4><div class="chips"><span class="chip">Data Structures</span><span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">UI/UX Design</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">Education</p>
+      <div class="edu">
+        <div><span><strong>Master of Engineering</strong><br>RGPV University</span><span class="g">CGPA 8.0</span></div>
+        <div><span><strong>Bachelor of Engineering</strong><br>RGPV University</span><span class="g">CGPA 8.5</span></div>
+      </div>
+    </section>
+  </aside>
+
+  <main>
+    <section>
+      <h2 class="section-title">About</h2>
+      <p class="summary">I build full-stack products end to end, from UI/UX and frontend to APIs, databases and cloud deployment. Most of my work is on India's largest bank auction platform, plus web and mobile apps for e-commerce, SaaS and fintech clients. I enjoy learning new stacks and shipping features that make products faster and easier to use.</p>
+    </section>
+
+    <section>
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <article class="entry">
+          <div class="when">May 2023 – Present</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">digivo.org · Bhopal</p>
+            <ul class="points">
+              <li>Built full-stack features for the Auction Hub India platform: responsive UI components, advanced filtering, and AI-powered PDF parsing for automated property data extraction.</li>
+              <li>Implemented real-time features with Firebase Cloud Messaging, WebSockets and state management for live auction updates and instant listing notifications.</li>
+              <li>Improved page load times by <span class="num">40%</span> through query optimization, caching and code splitting.</li>
+              <li>Worked with backend and ML teams to integrate OCR and deep learning models that extract auction details from bank PDFs with <span class="num">98%</span> accuracy.</li>
+              <li>Maintained code quality through code reviews, unit tests and CI pipelines, supporting <span class="num">99.9%</span> uptime.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="when">Jan 2023 – Apr 2023</div>
+          <div>
+            <h3>Software Engineering Intern</h3>
+            <p class="org">digivo.org · Bhopal</p>
+            <ul class="points">
+              <li>Built responsive web and mobile interfaces in React and React Native, improving engagement by <span class="num">35%</span>.</li>
+              <li>Implemented real-time property search with AJAX results and multi-parameter filters.</li>
+              <li>Integrated Firebase push notifications, OTP authentication and real-time database sync.</li>
+              <li>Created auction analytics and market trend visualizations with Chart.js and D3.js.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="when">Ongoing</div>
+          <div>
+            <h3>Freelance Developer</h3>
+            <p class="org">Multiple clients · Remote</p>
+            <ul class="points">
+              <li>Built custom web and mobile apps for e-commerce, SaaS and fintech clients with React, React Native, Node.js and Python.</li>
+              <li>Delivered end to end: requirements, UI/UX design, backend architecture, deployment and maintenance, with <span class="num">100%</span> client satisfaction.</li>
+              <li>Shipped responsive, accessible, SEO-optimized applications that work well on every device.</li>
+              <li>Ran several projects in parallel on tight deadlines, with clear documentation and ongoing support.</li>
+              <li>Focus areas: full-stack development, cloud deployment on AWS and GCP, database design and API integration.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-head"><h3>Auction Hub India</h3><span class="tag">Ruby on Rails · AI/ML</span></div>
+          <div class="stats">
+            <div class="stat"><b>75,000+</b><span>verified properties</span></div>
+            <div class="stat"><b>30+</b><span>banks</span></div>
+            <div class="stat"><b>2,974+</b><span>cities</span></div>
+            <div class="stat"><b>1,500+</b><span>concurrent users</span></div>
+          </div>
+          <ul class="points">
+            <li>Built the responsive frontend for India's largest bank auction platform.</li>
+            <li>AI-powered PDF parsing with OCR and ML extracts area, reserve price, EMD and location, cutting manual data entry by <span class="num">85%</span> at <span class="num">98%</span> accuracy.</li>
+            <li>Search and filtering by location, price, property type and auction timeline with sub-second results.</li>
+            <li>Chart.js dashboards for auction trends and property comparison, lifting engagement by <span class="num">35%</span>.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head"><h3>Auction Hub India Mobile App</h3><span class="tag">React Native · AI/ML</span></div>
+          <ul class="points">
+            <li>Cross-platform iOS and Android app with React Native and Expo, <span class="num">100+</span> downloads on Google Play.</li>
+            <li>In-app AI PDF parsing shows structured auction data (area, price, EMD, location) with <span class="num">98%</span> accuracy.</li>
+            <li>Push notifications, OTP auto-detection and phone number extraction cut authentication time by <span class="num">60%</span> and raised onboarding conversion by <span class="num">40%</span>.</li>
+            <li>Auction filters, property comparison, AdMob monetization, in-app update detection and market charts.</li>
+            <li>Reduced bundle size by <span class="num">35%</span> with code splitting and lazy loading for smooth use on low-end devices.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head"><h3>RankScope</h3><span class="tag">GEO Intelligence Platform · React · TypeScript</span></div>
+          <ul class="points">
+            <li>SaaS platform that tracks brand visibility across AI search engines (ChatGPT, Google AI Mode, Google AI Overview, Perplexity) with real-time analytics and competitor dashboards.</li>
+            <li>Interactive heatmaps, treemaps and trend charts in React, TypeScript and Recharts.</li>
+            <li>AI content studio with SEO, readability and engagement scoring plus an action plan generator, turning <span class="num">20+ hours</span> of competitive analysis into minutes.</li>
+            <li>Automated citation tracking and competitor discovery with background processing and persistent storage.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head"><h3>MoneyBugs</h3><span class="tag">React Native · Firebase</span></div>
+          <ul class="points">
+            <li>Fintech app for iOS and Android to manage life, health and motor insurance and investments in one dashboard.</li>
+            <li>Policy tracking with renewal dates, real-time status and automated reminders via Firebase Cloud Messaging.</li>
+            <li>Premium, SIP and lumpsum calculators and goal planning, improving engagement by <span class="num">45%</span>.</li>
+            <li>Expert support and claims assistance with secure messaging and document upload, cutting claim processing time by <span class="num">50%</span>.</li>
+            <li>Encryption for financial data, secure OTP verification and AdMob integration.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head"><h3>Kikker Job Helper Extension</h3><span class="tag">TypeScript · LLM</span></div>
+          <ul class="points">
+            <li>Browser extension that uses LLMs to generate personalized resumes and cover letters.</li>
+            <li>Document upload flow built with TypeScript and Tailwind CSS.</li>
+            <li>Background service workers handle LLM calls and content generation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer>Samay Jain · Bhopal, India</footer>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent.trim();
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
